@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head> <!--As part of the head of a document in HTML-->
+    <meta charset="UTF-8"> 
+    <!--This section is used to inform the browser about the type of text or encoding used on the web page.-->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <!--This section functions to manage the appearance of the web page so that it
+     can adjust to the screen size of the device we are using, whether it's a phone, tablet, or laptop.
+     With this setting, the website becomes responsive, so its layout stays neat and pleasant to look at on various screen sizes.-->
+
+    <title>Hitung Nilai</title> 
+    <!--To provide a title and so that the text 'Hitung Nilai' will appear on the browser tab.-->
+
+    <link rel="stylesheet" href="style.css"> 
+    <!--Used to link external CSS files for styling.-->
+
+</head> 
+<!--Ending a section of the <head>.-->
+
+<body> 
+<!--To place all the contents of the display on the website where it will be contained-->
+
+    <header class="navbar"> 
+    <!--Used to create the top of the page.-->
+
+        <h2>Halaman Grade</h2> 
+        <!--To give a title in the navbar with the name 'Halaman Grade'.-->
+
+        <nav> 
+        <!--As a navigation menu.-->
+
+            <a href="index.html">Biodata</a> 
+            <!--Used so that when users click on the Biodata text in the navbar,
+            they will be directed to the index.html page, which likely contains the student's biodata.-->
+
+            <a href="nilai.html">Grade</a> 
+            <!--It is used so that when users click on the 'Grade' text in the navbar,
+            they will be directed to the nilai.html page, which likely contains the grades or scores of the students.-->
+
+        </nav> 
+        <!--Ending the <nav> section.-->
+    </header> 
+    <!--Ending the <header> section.-->
+
+    <section class="container"> 
+    <!--To wrap the main content.-->
+
+        <form class="form-card" onsubmit="event.preventDefault(); hitungNilai();"> 
+        <!--used to create an input form for values that, when submitted, 
+        does not reload the page and runs the hitungNilai() function to process the data.-->
+
+            <h2>Hitung Nilai Akhir</h2>
+            <!--Used to display the form title, informing the user that this section is used to calculate the final score.-->
+
+            <label>Mata Kuliah</label>
+            <select id="matkul">
+            <!--Used to create a dropdown so that users can select a course from the available list.-->
+                <option> --pilih--   </option>
+                <option> Pemrograman Web   </option>
+                <option> Basis Data        </option>
+                <option> Teknik Digital    </option>
+                <option> Jaringan Komputer </option>
+                <option> MPPL              </option>
+                <option> Komunikasi Data   </option>
+                <option> PBO               </option>
+                <option> PDT               </option>
+                <option> Struktur Data     </option>
+                <option> Sistem Operasi    </option>
+            </select>
+
+            <label>Tugas (20%)</label> <!--used to provide a description for the assignment value input column-->
+            <input type="number" id="tugas" required> 
+            <!--create a number input box for entering assignment scores, which must be filled in before the form is submitted.-->
+
+            <label>Kuis (15%)</label> <!--used to provide a description for the quiz score input column-->
+            <input type="number" id="kuis" required>
+            <!--create a number input box to enter the quiz score that must be filled in before the form is submitted.-->
+
+            <label>UTS (25%)</label> <!--used to provide a label for the UTS score input column-->
+            <input type="number" id="uts" required>
+            <!--create a number input box to enter the midterm exam score that must be filled in before the form is submitted.-->
+
+            <label>UAS (35%)</label> <!--used to provide a label for the UAS score input column-->
+            <input type="number" id="uas" required> 
+            <!--create a number input box to enter the UAS score that must be filled in before the form is submitted.-->
+
+            <label>Absensi (5%)</label> <!--used to provide a description for the attendance value input column-->
+            <input type="number" id="absen" required>
+            <!--create a number input box to enter the attendance value that must be filled in before the form is submitted.-->
+
+            <button class="btn">Hitung</button> 
+            <!--Used to create a button that performs value calculations when clicked. The btn class is used to style the button through CSS.-->
+        </form>
+
+        <div class="profile-card">
+        <!--Used to create containers that display calculation results, such as final scores and grades, while facilitating display management with CSS.-->
+
+            <h2>Hasil Perhitungan</h2>
+            <p id="hasilAkhir">Nilai Akhir: -</p>
+            <!--Used to display the final calculated value. Initially contains - as a sign that there is no result yet, 
+            then it will be replaced with the calculation result value through JavaScript-->
+
+            <p id="hasilGrade">Grade: -</p>
+            <!--Used to display grades based on score calculations. Initially, it contains a - as a sign that there are no results yet, 
+            and it will then be replaced with the grade calculated through JavaScript.-->
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        <p>202431022 | Nurul Annisa Assyarifah</p>
+    </footer> <!--Used to create the bottom part of the page (footer) that displays the student ID and the name of the page creator. 
+    The footer class allows this section to be styled through CSS.-->
+
+    <script src="nilai.js"></script>
+    <!--Used to link the external JavaScript file nilai.js to the HTML page, so that value calculation functions like hitungNilai() can be executed.-->
+
+</body> <!--Ending the </body> section.-->
+</html>

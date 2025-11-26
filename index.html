@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head> 
+<!--As part of the head of a document in HTML-->
+
+    <meta charset="UTF-8"> 
+    <!--This section is used to inform the browser about the type of text or encoding used on the web page.-->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <!--This section functions to manage the appearance of the web page so that it
+     can adjust to the screen size of the device we are using, whether it's a phone, tablet, or laptop.
+     With this setting, the website becomes responsive, so its layout stays neat and pleasant to look at on various screen sizes.-->
+
+    <title>Biodata</title> 
+    <!--To provide a title and so that the text 'My Biodata' will appear on the browser tab.-->
+
+    <link rel="stylesheet" href="style.css"> 
+    <!--Used to link external CSS files for styling.-->
+
+</head> 
+<!--Ending a section of the <head>.-->
+<body> 
+<!--To place all the contents of the display on the website where it will be contained-->
+
+    <header class="navbar"> 
+        <!--Used to create the top of the page.-->
+
+        <h2>Halaman Biodata</h2> 
+        <!--To give a title in the navbar with the name 'Biodata Page'.-->
+
+        <nav> 
+        <!--As a navigation menu.-->
+
+            <a href="index.html">Biodata</a> 
+            <!--Used so that when users click on the Biodata text in the navbar,
+            they will be directed to the index.html page, which likely contains the student's biodata.-->
+
+            <a href="nilai.html">Grade</a> 
+            <!--It is used so that when users click on the 'Grade' text in the navbar,
+            they will be directed to the nilai.html page, which likely contains the grades or scores of the students.-->
+
+        </nav> 
+        <!--Ending the <nav> section.-->
+
+    </header> 
+    <!--Ending the <header> section.-->
+
+    <section class="container"> 
+    <!--To wrap the main content.-->
+
+        <div class="profile-card"> 
+        <!--Used to wrap profile photos and all biodata information.-->
+
+    <img src="IT PLN.png" class="foto-itpln" alt="foto-itpln"> 
+    <!--Used to display images on a web page. 'src' specifies the image file,
+    'class' is for CSS styling, and 'alt' serves as alternative text if the image fails to load.
+    This tag displays a profile picture while ensuring information remains visible when the image does not appear.-->
+
+    
+    <h3>Nama Lengkap</h3> <!--To display the title 'Full Name' on the page.-->
+    <p class="output" id="namaDisplay">-</p> <!--This line displays the contents of the Full Name. Initially - since there is no input yet. 
+    Its value will be replaced by JavaScript when the user fills out the form.-->
+
+    <h3>NIM</h3> <!--To display the title “NIM” on the page.-->
+    <p class="output" id="nimDisplay">-</p> <!--To display the NIM content, initially -, will later be replaced with user input.-->
+
+    <h3>Program Studi</h3> <!--To display the title 'Study Program' on the page.-->
+    <p class="output" id="prodiDisplay">-</p> <!--Used to display the Study Program from user input-->
+
+    <h3>Jenis Kelamin</h3> <!--To display the title 'Gender' on the page.-->
+    <p class="output" id="jkDisplay">-</p> <!--Used to display the Gender from user input.-->
+
+    <h3>Hobi</h3> <!--To display the title 'Hobby' on the page.-->
+    <p class="output" id="hobiDisplay">-</p> <!--Used to display the user's hobbies from input.-->
+
+    <h3>Keahlian</h3> <!--To display the title 'Skills' on the page.-->
+    <p class="output" id="skillDisplay">-</p> <!--Used to display the skills from user input.-->
+
+    <h3>Cita-cita</h3> <!--To display the title 'Aspirations' on the page.-->
+    <p class="output" id="citaDisplay">-</p> <!--Used to display aspirations on the page-->
+</div>
+
+        <form id="formBiodata" class="form-card" onsubmit="event.preventDefault(); updateProfile();"> 
+        <!--Used to create a biodata input form with styling from the form-card class. This form has a unique identity formBiodata so it can be accessed by JavaScript,
+        and the onsubmit attribute prevents the page from reloading on submit while also running the updateProfile() function to display the entered data.-->
+            
+            <h2>Ubah Profil</h2> 
+            <!--Used to display a title or heading on the form, indicating to the user that this section is for updating profile information.-->
+
+            <label>Nama Lengkap</label> <!--Used to provide a description or title for an input field,
+            so that users know that the corresponding input box is used to enter their full name.-->
+            <input type="text" id="inputNama" required> <!--Used to create a text input box so that users can type their full name.
+            The id="inputNama" attribute is used so that JavaScript can access the value of this input, 
+            and required ensures that this field must be filled out before the form is submitted.-->
+
+            <label>NIM</label> <!--Used to provide a description on the input field, so that users know that the input box is used to enter the NIM.-->
+            <input type="text" id="inputNIM" required> <!--Used to create a text input box so that users can enter their NIM. 
+            The id="inputNIM" attribute allows JavaScript to access the input value, and required ensures this field must be filled before the form is submitted.-->
+
+            <label>Jenis Kelamin</label> <!--Used to provide a description on an input field so that users know that the options provided below are used to select gender.-->
+            <select id="inputJK" required> <!--Used to create a dropdown to select gender with options Male and Female, and must be selected before the form is submitted.-->
+                <option value="">-- Pilih --</option>
+                <option>Laki-laki</option>
+                <option>Perempuan</option>
+            </select>
+
+            <label>Program Studi</label> <!--Used to provide a description on the input field so that users know that the input box is meant for entering a study program.-->
+            <input type="text" id="inputProdi" required> <!--Used to create a text input box so that users can enter their study program. 
+            The id="inputProdi" attribute allows JavaScript to access the input value, and required ensures this field must be filled out.-->
+
+            <label>Hobi</label> <!--Used to provide a description on the input field so that users know that the input box is meant for entering hobbies.-->
+            <input type="text" id="inputHobi" required> <!--Used to create a text input box so that users can type in their hobbies. 
+            The id="inputHobi" attribute allows JavaScript to access the input value, and required ensures this field must be filled out.-->
+
+            <label>Keahlian</label> <!--Used to provide a description on an input field so that users know that the input box is meant for entering skills or special abilities.-->
+            <input type="text" id="inputSkill" required> <!--Used to create a text input box so that users can enter skills. 
+            The id="inputSkill" attribute allows JavaScript to access the input value, and required ensures this field must be filled out.-->
+
+            <label>Cita-cita</label> <!--Used to provide a description on the input field so that users know that the input box is for entering their aspirations.-->
+            <input type="text" id="inputCita" required> <!--Used to create a text input box so that users can type in their aspirations. 
+            The id="inputCita" attribute allows JavaScript to access the input value, and required ensures that this field must be filled out.-->
+
+            <button type="submit" class="btn">Update Profil</button> <!--Used to create a button that submits form data. When clicked, 
+            JavaScript will execute the updateProfile() function to display the input data without reloading the page, and the btn class 
+            is used to style the button through CSS.-->
+        </form> <!--Used to close a form element, marking the end of all input fields and submit buttons within the form.-->
+
+    </section> <!--Used to close the <section> element, marking the end of the main container that wraps the form and profile card on the page.-->
+
+    <footer class="footer">
+        <p>202431022 | Nurul Annisa Assyarifah</p>
+    </footer> <!--Used to create the bottom part of the page (footer) that displays the student ID and the name of the page creator. 
+    The footer class allows this section to be styled through CSS.-->
+
+    <script src="script.js"></script> <!--Used to link the external JavaScript file script.js to the HTML page, 
+    so that the JavaScript functions within it, such as updateProfile(), can be executed.-->
+    
+</body> <!--Ending the </body> section.-->
+</html>
